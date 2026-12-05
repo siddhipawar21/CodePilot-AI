@@ -1,0 +1,326 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   CODEPILOT — THE INTELLIGENCE LAYER FOR SOFTWARE ENGINEERING
+   Design System Tokens (Dark Obsidian Default + Warm Ivory Light Theme)
+   ========================================================================== */
+
+:root,
+html.dark {
+  color-scheme: dark;
+  --cp-bg: #101411;
+  --cp-bg-elevated: #191F1B;
+  --cp-surface: #222A24;
+  --cp-surface-subtle: #151A17;
+  --cp-border: rgba(132, 155, 131, 0.22);
+  --cp-border-subtle: rgba(132, 155, 131, 0.12);
+  --cp-border-accent: rgba(199, 243, 107, 0.42);
+  --cp-text: #F4F4EC;
+  --cp-text-secondary: #A5ADA2;
+  --cp-text-muted: #788276;
+  --cp-accent: #C7F36B;
+  --cp-accent-hover: #D4F784;
+  --cp-accent-ink: #101411;
+  --cp-cyan: #55D9C5;
+  --cp-sage: #849B83;
+  --cp-amber: #E8A85B;
+  --cp-danger: #E86B6B;
+  --cp-grid-line: rgba(132, 155, 131, 0.07);
+  --cp-code-bg: #0C100D;
+}
+
+html.light {
+  color-scheme: light;
+  --cp-bg: #F2F0E8;
+  --cp-bg-elevated: #E8E9DF;
+  --cp-surface: #FAF9F4;
+  --cp-surface-subtle: #ECECE3;
+  --cp-border: rgba(23, 28, 23, 0.14);
+  --cp-border-subtle: rgba(23, 28, 23, 0.08);
+  --cp-border-accent: rgba(86, 123, 12, 0.45);
+  --cp-text: #171C17;
+  --cp-text-secondary: #49544A;
+  --cp-text-muted: #687368;
+  --cp-accent: #C7F36B;
+  --cp-accent-hover: #B8E756;
+  --cp-accent-ink: #101411;
+  --cp-cyan: #0F8B79;
+  --cp-sage: #586E57;
+  --cp-amber: #B96D14;
+  --cp-danger: #C93D3D;
+  --cp-grid-line: rgba(23, 28, 23, 0.055);
+  --cp-code-bg: #141916;
+}
+
+body {
+  background-color: var(--cp-bg);
+  color: var(--cp-text);
+  font-family: var(--font-inter), Inter, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+}
+
+/* Precision technical grid texture */
+.cp-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--cp-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cp-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.cp-grid-fine {
+  background-image:
+    linear-gradient(to right, var(--cp-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cp-grid-line) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Structural panels */
+.cp-panel {
+  background-color: var(--cp-bg-elevated);
+  border: 1px solid var(--cp-border);
+  border-radius: 6px;
+}
+
+.cp-surface {
+  background-color: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: 6px;
+}
+
+.cp-kicker {
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cp-text-secondary);
+}
+
+/* Primary Electric Lime CTA */
+.cp-btn-primary {
+  background-color: var(--cp-accent);
+  color: var(--cp-accent-ink);
+  font-weight: 600;
+  border-radius: 5px;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.cp-btn-primary:hover:not(:disabled) {
+  background-color: var(--cp-accent-hover);
+}
+
+.cp-btn-primary:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.cp-btn-secondary {
+  background-color: var(--cp-surface);
+  color: var(--cp-text);
+  border: 1px solid var(--cp-border);
+  border-radius: 5px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cp-btn-secondary:hover:not(:disabled) {
+  border-color: var(--cp-border-accent);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cp-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(132, 155, 131, 0.28);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(199, 243, 107, 0.45);
+}
+
+/* React Flow Obsidian Overrides */
+.react-flow__node {
+  border-radius: 6px !important;
+}
+
+.react-flow__controls {
+  border: 1px solid var(--cp-border) !important;
+  border-radius: 6px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+.react-flow__controls button {
+  background-color: var(--cp-bg-elevated) !important;
+  color: var(--cp-text) !important;
+  border-bottom: 1px solid var(--cp-border) !important;
+}
+
+.react-flow__controls button:hover {
+  background-color: var(--cp-surface) !important;
+}
+
+/* Subtle restrained motion keyframes */
+@keyframes cpFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cpDashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes cpPulseSoft {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.cp-animate-fade-up {
+  animation: cpFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cp-dash-flow {
+  animation: cpDashFlow 2.6s linear infinite;
+}
+
+.cp-pulse-soft {
+  animation: cpPulseSoft 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-animate-fade-up,
+  .cp-dash-flow,
+  .cp-pulse-soft {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   GLOBAL PALETTE HARMONIZATION LAYER
+   Ensures all existing specialized engines cleanly adopt the Obsidian /
+   Graphite / Electric Lime / Signal Cyan / Warm Ivory identity with zero
+   legacy purple or navy clashes.
+   ========================================================================== */
+.cp-workspace-scope .bg-\[\#0B1020\],
+.cp-workspace-scope .bg-\[\#060913\] {
+  background-color: var(--cp-bg) !important;
+}
+
+.cp-workspace-scope .bg-\[\#111827\],
+.cp-workspace-scope .bg-\[\#111827\]\/90,
+.cp-workspace-scope .bg-\[\#111827\]\/80,
+.cp-workspace-scope .bg-\[\#111827\]\/70,
+.cp-workspace-scope .bg-\[\#111827\]\/60 {
+  background-color: var(--cp-bg-elevated) !important;
+}
+
+.cp-workspace-scope .bg-slate-900,
+.cp-workspace-scope .bg-slate-900\/80,
+.cp-workspace-scope .bg-slate-800,
+.cp-workspace-scope .bg-slate-800\/80,
+.cp-workspace-scope .bg-slate-800\/60 {
+  background-color: var(--cp-surface) !important;
+}
+
+.cp-workspace-scope .border-slate-800,
+.cp-workspace-scope .border-slate-800\/80,
+.cp-workspace-scope .border-slate-700,
+.cp-workspace-scope .border-slate-700\/80 {
+  border-color: var(--cp-border) !important;
+}
+
+/* Replace legacy purple/indigo accents with Electric Lime & Signal Cyan */
+.cp-workspace-scope .bg-\[\#6366F1\],
+.cp-workspace-scope .hover\:bg-\[\#5558E6\]:hover {
+  background-color: var(--cp-accent) !important;
+  color: var(--cp-accent-ink) !important;
+}
+
+.cp-workspace-scope .text-\[\#6366F1\] {
+  color: var(--cp-accent) !important;
+}
+
+html.light .cp-workspace-scope .text-\[\#6366F1\] {
+  color: #4D6F0B !important;
+}
+
+.cp-workspace-scope .bg-\[\#6366F1\]\/15,
+.cp-workspace-scope .bg-\[\#6366F1\]\/20,
+.cp-workspace-scope .bg-\[\#6366F1\]\/10 {
+  background-color: rgba(199, 243, 107, 0.14) !important;
+}
+
+.cp-workspace-scope .border-\[\#6366F1\],
+.cp-workspace-scope .border-\[\#6366F1\]\/40,
+.cp-workspace-scope .border-\[\#6366F1\]\/30,
+.cp-workspace-scope .focus\:border-\[\#6366F1\]:focus,
+.cp-workspace-scope .hover\:border-\[\#6366F1\]:hover {
+  border-color: var(--cp-border-accent) !important;
+}
+
+.cp-workspace-scope .text-\[\#06B6D4\] {
+  color: var(--cp-cyan) !important;
+}
+
+.cp-workspace-scope .bg-\[\#06B6D4\]\/15,
+.cp-workspace-scope .bg-\[\#06B6D4\]\/20 {
+  background-color: rgba(85, 217, 197, 0.14) !important;
+}
+
+.cp-workspace-scope .text-\[\#22C55E\] {
+  color: var(--cp-accent) !important;
+}
+
+html.light .cp-workspace-scope .text-\[\#22C55E\] {
+  color: #3D6B14 !important;
+}
+
+.cp-workspace-scope .text-\[\#F59E0B\] {
+  color: var(--cp-amber) !important;
+}
+
+/* Light mode text legibility inside legacy dark utility classes */
+html.light .cp-workspace-scope .text-white {
+  color: var(--cp-text) !important;
+}
+
+html.light .cp-workspace-scope .text-slate-200,
+html.light .cp-workspace-scope .text-slate-300 {
+  color: var(--cp-text-secondary) !important;
+}
+
+html.light .cp-workspace-scope .text-slate-400,
+html.light .cp-workspace-scope .text-\[\#94A3B8\] {
+  color: var(--cp-text-muted) !important;
+}
+
+html.light .cp-workspace-scope pre,
+html.light .cp-workspace-scope pre * {
+  background-color: #141916;
+  color: #E8EDE7;
+}
